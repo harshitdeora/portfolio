@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: 10 10 12;
+  --foreground: 244 244 245;
+  --muted: 161 161 170;
+  --border: 39 39 42;
+  --accent: 56 189 248;
+  --accent-2: 52 211 153;
+}
+
+.light {
+  color-scheme: light;
+  --background: 248 250 252;
+  --foreground: 24 24 27;
+  --muted: 82 82 91;
+  --border: 212 212 216;
+  --accent: 2 132 199;
+  --accent-2: 5 150 105;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 28rem),
+    radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.08), transparent 24rem),
+    rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-feature-settings: "ss01", "cv01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+a,
+button,
+input,
+textarea {
+  outline-color: rgb(var(--accent));
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.section-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.skills-marquee {
+  animation: skills-slide 26s linear infinite;
+  will-change: transform;
+}
+
+@keyframes skills-slide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .skills-marquee {
+    animation: none !important;
+    transform: none !important;
+  }
+}
